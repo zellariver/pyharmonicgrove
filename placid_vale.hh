@@ -1,0 +1,7 @@
+#include <string>
+#include <vector>
+
+void roman_numeral_to_integer();
+void compute_determinant_two_by_two();
+void compute_matrix_rank_fraction_free();
+void maximize_multiple_stock_trades();

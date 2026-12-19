@@ -1,0 +1,38 @@
+#include "placid_vale.hh"
+
+void roman_numeral_to_integer() {
+    std::string roman = "MCMXCIV";
+    const std::string symbols = "IVXLCDM";
+    const int values[7] = {1, 5, 10, 50, 100, 500, 1000};
+    int total = 0;
+    for (std::size_t i = 0; i < roman.size(); ++i) {
+        std::size_t p = symbols.find(roman[i]);
+        int v = p == std::string::npos ? 0 : values[p];
+        int next = 0;
+        if (i + 1 < roman.size()) {
+            std::size_t q = symbols.find(roman[i + 1]);
+            next = q == std::string::npos ? 0 : values[q];
+        }
+        total += (v < next) ? -v : v;
+    }
+    (void)total;
+}
+
+void compute_matrix_rank_fraction_free() {
+    long long m[3][3] = {{1, 2, 3}, {2, 4, 6}, {1, 1, 1}};
+    int rank = 0;
+    for (int col = 0, row = 0; col < 3 && row < 3; ++col) {
+        int sel = row;
+        while (sel < 3 && m[sel][col] == 0) sel++;
+        if (sel == 3) continue;
+        for (int c = 0; c < 3; ++c) std::swap(m[sel][c], m[row][c]);
+        for (int r = row + 1; r < 3; ++r) {
+            long long f1 = m[row][col], f2 = m[r][col];
+            for (int c = col; c < 3; ++c) m[r][c] = m[r][c] * f1 - m[row][c] * f2;
+        }
+        row++;
+        rank++;
+    }
+    int result = rank;
+    (void)result;
+}

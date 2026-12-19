@@ -1,0 +1,19 @@
+#include "placid_vale.hh"
+
+extern "C" int bright_marble();
+extern "C" void swift_vale();
+extern "C" void bright_bridge();
+extern "C" void misty_cove();
+extern "C" void noble_compass();
+
+int main() {
+    roman_numeral_to_integer();
+    compute_determinant_two_by_two();
+    compute_matrix_rank_fraction_free();
+    maximize_multiple_stock_trades();
+    swift_vale();
+    bright_bridge();
+    misty_cove();
+    noble_compass();
+    return bright_marble();
+}
