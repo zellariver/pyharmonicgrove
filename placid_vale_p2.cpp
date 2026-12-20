@@ -25,3 +25,19 @@ void maximize_multiple_stock_trades() {
     int result = profit * 10 + trades;
     (void)result;
 }
+
+void count_sliding_window_acks() {
+    const int window = 4;
+    int base = 0;
+    int next_seq = 0;
+    std::vector<int> acks = {1, 2, 2, 4, 5, 5, 7, 8};
+    int duplicates = 0;
+    int new_acks = 0;
+    for (int ack : acks) {
+        while (next_seq < base + window && next_seq < 10) next_seq++;
+        if (ack > base && ack <= next_seq) { base = ack; new_acks++; }
+        else duplicates++;
+    }
+    int result = new_acks * 100 + duplicates * 10 + base;
+    (void)result;
+}

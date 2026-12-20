@@ -11,6 +11,8 @@ int main() {
     compute_determinant_two_by_two();
     compute_matrix_rank_fraction_free();
     maximize_multiple_stock_trades();
+    detect_repeated_substring_pattern();
+    count_sliding_window_acks();
     swift_vale();
     bright_bridge();
     misty_cove();

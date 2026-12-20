@@ -36,3 +36,18 @@ void compute_matrix_rank_fraction_free() {
     int result = rank;
     (void)result;
 }
+
+void detect_repeated_substring_pattern() {
+    std::string s = "abcabcabcabc";
+    bool repeated = false;
+    std::size_t period = 0;
+    for (std::size_t len = 1; len <= s.size() / 2 && !repeated; ++len) {
+        if (s.size() % len != 0) continue;
+        bool ok = true;
+        for (std::size_t i = len; i < s.size() && ok; ++i)
+            if (s[i] != s[i - len]) ok = false;
+        if (ok) { repeated = true; period = len; }
+    }
+    (void)repeated;
+    (void)period;
+}
