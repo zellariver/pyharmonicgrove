@@ -9,3 +9,5 @@ void detect_repeated_substring_pattern();
 void count_sliding_window_acks();
 void floyd_cycle_find_duplicate();
 void rotate_word_left();
+void quickselect_kth_smallest();
+void count_negative_numbers_sorted_grid();

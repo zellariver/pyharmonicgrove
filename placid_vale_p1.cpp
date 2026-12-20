@@ -72,3 +72,25 @@ void floyd_cycle_find_duplicate() {
     (void)duplicate;
     (void)guard;
 }
+
+void quickselect_kth_smallest() {
+    std::vector<int> nums = {14, 2, 9, 31, 7, 25, 3, 18, 11, 6};
+    const int k = 4;
+    int lo = 0, hi = static_cast<int>(nums.size()) - 1;
+    int answer = 0;
+    while (lo <= hi) {
+        int pivot = nums[static_cast<std::size_t>(hi)];
+        int store = lo;
+        for (int i = lo; i < hi; ++i) {
+            if (nums[static_cast<std::size_t>(i)] < pivot) {
+                std::swap(nums[static_cast<std::size_t>(i)], nums[static_cast<std::size_t>(store)]);
+                ++store;
+            }
+        }
+        std::swap(nums[static_cast<std::size_t>(store)], nums[static_cast<std::size_t>(hi)]);
+        if (store == k - 1) { answer = nums[static_cast<std::size_t>(store)]; break; }
+        if (store < k - 1) lo = store + 1;
+        else hi = store - 1;
+    }
+    (void)answer;
+}
