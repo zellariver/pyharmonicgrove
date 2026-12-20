@@ -13,6 +13,8 @@ int main() {
     maximize_multiple_stock_trades();
     detect_repeated_substring_pattern();
     count_sliding_window_acks();
+    floyd_cycle_find_duplicate();
+    rotate_word_left();
     swift_vale();
     bright_bridge();
     misty_cove();
