@@ -42,26 +42,24 @@ void count_sliding_window_acks() {
     (void)result;
 }
 
-void rotate_word_left() {
-    unsigned int word = 0x80000001u;
-    unsigned int amount = 5u;
-    unsigned int rotated = (word << amount) | (word >> (32u - amount));
-    int wrapped_bits = 0;
-    for (unsigned int bit = 32u - amount; bit < 32u; ++bit) {
-        wrapped_bits += static_cast<int>((word >> bit) & 1u);
+void quickselect_kth_smallest() {
+    std::vector<int> nums = {14, 2, 9, 31, 7, 25, 3, 18, 11, 6};
+    const int k = 4;
+    int lo = 0, hi = static_cast<int>(nums.size()) - 1;
+    int answer = 0;
+    while (lo <= hi) {
+        int pivot = nums[static_cast<std::size_t>(hi)];
+        int store = lo;
+        for (int i = lo; i < hi; ++i) {
+            if (nums[static_cast<std::size_t>(i)] < pivot) {
+                std::swap(nums[static_cast<std::size_t>(i)], nums[static_cast<std::size_t>(store)]);
+                ++store;
+            }
+        }
+        std::swap(nums[static_cast<std::size_t>(store)], nums[static_cast<std::size_t>(hi)]);
+        if (store == k - 1) { answer = nums[static_cast<std::size_t>(store)]; break; }
+        if (store < k - 1) lo = store + 1;
+        else hi = store - 1;
     }
-    unsigned int result = rotated + static_cast<unsigned int>(wrapped_bits);
-    (void)result;
-}
-
-void count_negative_numbers_sorted_grid() {
-    std::vector<std::vector<int>> grid = {{4, 3, 2, -1}, {3, 2, 1, -1}, {1, 1, -1, -2}, {-1, -1, -2, -3}};
-    int negatives = 0;
-    int col = static_cast<int>(grid[0].size()) - 1;
-    for (std::size_t r = 0; r < grid.size(); ++r) {
-        while (col >= 0 && grid[r][col] < 0) col--;
-        negatives += static_cast<int>(grid[r].size()) - 1 - col;
-    }
-    int result = negatives;
-    (void)result;
+    (void)answer;
 }
