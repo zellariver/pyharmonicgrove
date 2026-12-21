@@ -72,15 +72,3 @@ void floyd_cycle_find_duplicate() {
     (void)duplicate;
     (void)guard;
 }
-
-void rotate_word_left() {
-    unsigned int word = 0x80000001u;
-    unsigned int amount = 5u;
-    unsigned int rotated = (word << amount) | (word >> (32u - amount));
-    int wrapped_bits = 0;
-    for (unsigned int bit = 32u - amount; bit < 32u; ++bit) {
-        wrapped_bits += static_cast<int>((word >> bit) & 1u);
-    }
-    unsigned int result = rotated + static_cast<unsigned int>(wrapped_bits);
-    (void)result;
-}
