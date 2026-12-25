@@ -15,6 +15,8 @@ int main() {
     count_sliding_window_acks();
     floyd_cycle_find_duplicate();
     quickselect_kth_smallest();
+    rotate_word_left();
+    count_negative_numbers_sorted_grid();
     swift_vale();
     bright_bridge();
     misty_cove();

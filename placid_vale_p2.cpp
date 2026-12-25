@@ -63,3 +63,15 @@ void quickselect_kth_smallest() {
     }
     (void)answer;
 }
+
+void count_negative_numbers_sorted_grid() {
+    std::vector<std::vector<int>> grid = {{4, 3, 2, -1}, {3, 2, 1, -1}, {1, 1, -1, -2}, {-1, -1, -2, -3}};
+    int negatives = 0;
+    int col = static_cast<int>(grid[0].size()) - 1;
+    for (std::size_t r = 0; r < grid.size(); ++r) {
+        while (col >= 0 && grid[r][col] < 0) col--;
+        negatives += static_cast<int>(grid[r].size()) - 1 - col;
+    }
+    int result = negatives;
+    (void)result;
+}
